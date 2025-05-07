@@ -3,6 +3,7 @@
 
 #include <QWidget>
 #include<QByteArray>
+#include<QTableWidgetItem>
 namespace Ui {
 class StudentInfoWidget;
 }
@@ -21,6 +22,8 @@ private slots:
     void on_btnDeleteLine_clicked();
 
     void on_btnDeleteItem_clicked();
+
+    void handleItemChanged(QTableWidgetItem* item);
 
 private:
     void refreshTable();

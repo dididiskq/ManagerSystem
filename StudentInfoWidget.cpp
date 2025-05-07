@@ -22,6 +22,7 @@ StudentInfoWidget::StudentInfoWidget(QWidget *parent)
 {
     ui->setupUi(this);
     ui->tableWidget->verticalHeader()->setDefaultSectionSize(100);
+    // ui->tableWidget->setAlternatingRowColors(true);
 
     ComboBoxDelegate* genderDelegate = new ComboBoxDelegate(this);
     genderDelegate->setItems(QStringList()<<"男"<<"女");
@@ -35,7 +36,7 @@ StudentInfoWidget::StudentInfoWidget(QWidget *parent)
     ui->tableWidget->setItemDelegateForColumn(4, new DateEditDelegate(this));
     ui->tableWidget->setItemDelegateForColumn(7, new ImageDelegate(this));
 
-
+    connect(ui->tableWidget, &QTableWidget::itemChanged, this, &StudentInfoWidget::handleItemChanged);
     refreshTable();
 }
 
@@ -370,4 +371,63 @@ void StudentInfoWidget::on_btnDeleteItem_clicked()
     QMessageBox::information(this,
                              tr("成功"),
                              tr("已成功删除选中的数据！"));
+}
+
+void StudentInfoWidget::handleItemChanged(QTableWidgetItem *item)
+{
+    // 获取当前修改项信息
+    const int row = item->row();
+    const int col = item->column();
+
+    // 阻止修改ID列
+    if (col == 0)
+    {
+        QMessageBox::warning(this, "警告","学号是主键，不能修改！");
+        refreshTable();
+        return;
+    }
+
+    const QString originalId = ui->tableWidget->item(row,0)->text();
+    const QString columnName = QStringList{"id", "name", "gender", "birthday",
+                                           "join_date", "study_goal","progress","photo"}[col]; // 原图缺少引号
+
+    // 开启事务
+    QSqlDatabase::database().transaction();
+
+    try {
+        QSqlQuery updateQuery;
+        // 原图占
+        updateQuery.prepare(QString("UPDATE studentInfo SET %1 = ? WHERE id=?").arg(columnName));
+
+        // 绑定数据
+        if (columnName == "photo")
+        {
+            updateQuery.addBindValue(item->data(Qt::UserRole).toByteArray());
+        }
+        else
+        {
+            updateQuery.addBindValue(item->text().trimmed());
+        }
+        updateQuery.addBindValue(originalId); // 原图拼写majorfinalid
+
+        // 执行更新
+        if (!updateQuery.exec())
+        {
+            throw std::runtime_error("更新失败：" +
+                                     updateQuery.lastError().text().toStdString());
+        }
+
+        // 提交事务
+        QSqlDatabase::database().commit();
+    }
+    catch (const std::exception& e)
+    {
+        // 回滚事务
+        QSqlDatabase::database().rollback();
+        // 恢复显示
+        refreshTable();
+        // 显示错误
+        QMessageBox::critical(this, "操作失败",
+                              QString::fromLocal8Bit(e.what()));
+    }
 }

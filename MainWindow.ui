@@ -156,24 +156,10 @@
     <item>
      <widget class="QStackedWidget" name="stackedWidget">
       <property name="currentIndex">
-       <number>0</number>
+       <number>1</number>
       </property>
       <widget class="StudentInfoWidget" name="pageStudentInfo"/>
-      <widget class="QWidget" name="pageSchedule">
-       <widget class="QPushButton" name="pushButton_4">
-        <property name="geometry">
-         <rect>
-          <x>370</x>
-          <y>280</y>
-          <width>80</width>
-          <height>23</height>
-         </rect>
-        </property>
-        <property name="text">
-         <string>1</string>
-        </property>
-       </widget>
-      </widget>
+      <widget class="ScheduleWidget" name="pageSchedule"/>
       <widget class="QWidget" name="pageFinance">
        <widget class="QPushButton" name="pushButton_3">
         <property name="geometry">
@@ -229,6 +215,12 @@
    <class>StudentInfoWidget</class>
    <extends>QWidget</extends>
    <header location="global">studentInfoWidget.h</header>
+   <container>1</container>
+  </customwidget>
+  <customwidget>
+   <class>ScheduleWidget</class>
+   <extends>QWidget</extends>
+   <header location="global">ScheduleWidget.h</header>
    <container>1</container>
   </customwidget>
  </customwidgets>

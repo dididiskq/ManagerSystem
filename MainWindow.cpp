@@ -13,6 +13,7 @@ MainWindow::MainWindow(QWidget *parent)
     btnGp->addButton(ui->btnHonor, 3);
     btnGp->addButton(ui->btnSystemSetting, 4);
     connect(btnGp, &QButtonGroup::idClicked, ui->stackedWidget, &QStackedWidget::setCurrentIndex);
+    ui->stackedWidget->setCurrentIndex(0);
 
 }
 
