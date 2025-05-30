@@ -24,6 +24,7 @@ private:
     QDate customWeekNumber(const QDate &date);
     void setUpUI();
     void setUpTable();
+    void addCourse();
     QPair<QDate, QDate> getWeekRange(int year, int week);
 private:
     Ui::ScheduleWidget *ui;

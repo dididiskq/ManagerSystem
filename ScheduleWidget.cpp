@@ -8,6 +8,12 @@
 #include<QComboBox>
 #include<QTableWidget>
 #include<QHeaderView>
+#include<QSqlQuery>
+#include<QMessageBox>
+#include<QFormLayout>
+#include<QTimeEdit>
+#include<QDialogButtonBox>
+#include<QSqlError>
 ScheduleWidget::ScheduleWidget(QWidget *parent)
     : QWidget(parent)
     , ui(new Ui::ScheduleWidget)
@@ -18,11 +24,48 @@ ScheduleWidget::ScheduleWidget(QWidget *parent)
     QDate currentWeek = customWeekNumber(QDate::currentDate());
 
     loadSchedule();
-    qDebug()<<"4554554";
 }
 void ScheduleWidget::loadSchedule()
 {
+    tableWidget->blockSignals(true); //jitemChanged
+    tableWidget->clearContents();
+    int year = yearComboBox->currentData().toInt();
+    int week = weekComboBox->currentData().toInt();
+    QPair<QDate, QDate> weekRange = getWeekRange(year, week);
+    QDate startDate = weekRange.first;
+    QDate endDate = weekRange.second;
+    dateRangeLabel->setText(startDate.toString("yyyy-MM-dd") + "到" + endDate.toString("yyyy-MM-dd"));
+    QVector<QVector<QString>> courses(7, QVector<QString>(times.count(), ""));
+    QSqlQuery query;
+    query.prepare("SELECT date, time, course_name FROM schedule WHERE date BETWEEN ? AND ?");
+    query.addBindValue(startDate.toString("yyyy-MM-dd"));
+    query.addBindValue(endDate.toString("yyyy-MM-dd"));
 
+    if(query.exec())
+    {
+        while (query.next())
+        {
+            QDate date = QDate::fromString(query.value(0).toString(), "yyyy-MM-dd");
+            QString time = query.value(1).toString();
+            int dayIndex = startDate.daysTo(date);
+            int timeIndex = times.indexOf(time);
+            if (dayIndex >= 0 && dayIndex < 7 && timeIndex != -1)
+            {
+                courses[dayIndex][timeIndex] = query.value(2).toString();
+            }
+        }
+    }
+
+    for(int day = 0; day < 7; day++)
+    {
+        for(int time = 0; time < times.count(); ++time)
+        {
+            QTableWidgetItem* item = new QTableWidgetItem(courses[day][time]);
+            item->setTextAlignment(Qt::AlignCenter);
+            tableWidget->setItem(day, time, item);
+        }
+    }
+    tableWidget->blockSignals(false);
 }
 
 QDate ScheduleWidget::customWeekNumber(const QDate &date)
@@ -72,7 +115,7 @@ void ScheduleWidget::setUpUI()
     //         this, &ScheduleWidget::loadSchedule);
     // connect(weekComboBox, QOverload<int>::of(&QComboBox::currentIndexChanged),
     //         this, &ScheduleWidget::loadSchedule);
-    // connect(addButton, &QPushButton::clicked, this, &ScheduleWidget::addCourse);
+    connect(addButton, &QPushButton::clicked, this, &ScheduleWidget::addCourse);
     // connect(deleteButton,&QPushButton::clicked, this, &ScheduleWidget::deleteCourse);
     // connect(prevWeekBtn,&QPushButton::clicked, this, &ScheduleWidget::showPreviousWeek);
     // connect(nextWeekBtn,&QPushButton::clicked, this, &ScheduleWidget::showNextWeek);
@@ -107,7 +150,7 @@ void ScheduleWidget::setUpTable()
     for(int i = 0; i < days.count(); i++)
     {
         QDate currentDate = startDate.addDays(i);
-        verticalHeaders.append(QString("%1\n%2").arg(days[1]).arg(currentDate.toString("MM/dd")));
+        verticalHeaders.append(QString("%1\n%2").arg(days[i]).arg(currentDate.toString("MM/dd")));
     }
     tableWidget->setVerticalHeaderLabels(verticalHeaders);
     tableWidget->setHorizontalHeaderLabels(times);
@@ -115,6 +158,73 @@ void ScheduleWidget::setUpTable()
     tableWidget->verticalHeader()->setSectionResizeMode(QHeaderView::Stretch);
     tableWidget->setEditTriggers(QAbstractItemView::DoubleClicked | QAbstractItemView::EditKeyPressed);
 
+}
+
+void ScheduleWidget::addCourse()
+{
+    int dayIndex = tableWidget->currentRow();
+    int timeIndex = tableWidget->currentColumn();
+    if(dayIndex==-1 || timeIndex==-1)
+    {
+        QMessageBox::warning(this,"错误", "请先选择一个时间段！");
+        return;
+    }
+    if(!tableWidget->item(dayIndex, timeIndex)->text().isEmpty())
+    {
+        QMessageBox::warning(this,"错误","该时间段已经被占用！");
+        return;
+    }
+    QDialog dialog(this);
+    dialog. setWindowTitle("添加课程");
+    QFormLayout layout(&dialog);
+    QComboBox nameCombo;
+    QSqlQuery nameQuery("SELECT name FROM studentInfo");
+    while(nameQuery.next()) nameCombo.addItem(nameQuery.value(0).toString());
+
+    QMap<int, QTime> timePresets = {
+        {0, QTime(9, 0)},{1, QTime(11, 0)},{2, QTime(14, 0)},
+        {3, QTime(16, 0)},{4, QTime(19, 0)},{5, QTime(21, 0)}
+    };
+
+    QTimeEdit timeEdit;
+    timeEdit.setDisplayFormat("HH:mm");
+    timeEdit.setTime(timePresets.value(timeIndex));
+    layout.addRow("学生姓名:", &nameCombo);
+    layout.addRow("课程时间:", &timeEdit);
+    QDialogButtonBox buttons(QDialogButtonBox::Ok | QDialogButtonBox::Cancel);
+    buttons.button(QDialogButtonBox::Ok)->setText("确定");
+    buttons.button(QDialogButtonBox::Cancel)->setText("取消");
+    layout.addRow(&buttons);
+    connect(&buttons, &QDialogButtonBox::accepted, &dialog, &QDialog::accept);
+    connect(&buttons, &QDialogButtonBox::rejected, &dialog, &QDialog::reject);
+
+    if(dialog.exec() != QDialog::Accepted) return;
+
+    QString courseName = QString("%1%2").arg(nameCombo.currentText()).arg(timeEdit.time().toString("HH:mm"));
+
+    int year = yearComboBox->currentData().toInt();
+    int week = weekComboBox->currentData().toInt();
+    QPair<QDate, QDate> weekRange = getWeekRange(year, week);
+
+    QDate currentDate = weekRange.first.addDays(dayIndex);
+    QString timeSlot = times[timeIndex];
+
+    QSqlQuery query;
+    query.prepare("INSERT INTO schedule (date, time, course_name) VALUES(?, ?, ?)");
+    query.addBindValue(currentDate.toString("yyyy-MM-dd"));
+    query.addBindValue(timeSlot);
+    query.addBindValue(courseName);
+    if(!query.exec())
+    {
+        qDebug() << "SQL Error:" << query.lastError().text();
+        qDebug() << "Executed SQL:" << query.executedQuery();
+        qDebug() << "Bound Values:" << currentDate << timeSlot << courseName;
+        QMessageBox::critical(this, "错误", "添加失败：" + query.lastError().text());
+    }
+    else
+    {
+        loadSchedule();
+    }
 }
 
 QPair<QDate, QDate> ScheduleWidget::getWeekRange(int year, int week)
