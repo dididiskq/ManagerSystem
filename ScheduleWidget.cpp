@@ -70,6 +70,7 @@ void ScheduleWidget::loadSchedule()
 
 QDate ScheduleWidget::customWeekNumber(const QDate &date)
 {
+    return QDate();
 }
 
 void ScheduleWidget::setUpUI()

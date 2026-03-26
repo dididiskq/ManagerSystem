@@ -5,8 +5,8 @@
 #include"DatabaseManager.h"
 int main(int argc, char *argv[])
 {
-    DatabaseManager::instance();
     QApplication a(argc, argv);
+    DatabaseManager::instance();
     QFile styFile(":/style/style.qss");
     if(styFile.open(QFile::ReadOnly))
     {

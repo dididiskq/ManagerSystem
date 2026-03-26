@@ -9,6 +9,7 @@
 #ifndef UI_MAINWINDOW_H
 #define UI_MAINWINDOW_H
 
+#include <FinancialWidget.h>
 #include <QtCore/QVariant>
 #include <QtWidgets/QApplication>
 #include <QtWidgets/QHBoxLayout>
@@ -40,8 +41,7 @@ public:
     QStackedWidget *stackedWidget;
     StudentInfoWidget *pageStudentInfo;
     ScheduleWidget *pageSchedule;
-    QWidget *pageFinance;
-    QPushButton *pushButton_3;
+    FinancialWidget *pageFinance;
     QWidget *pageHonor;
     QPushButton *pushButton_2;
     QWidget *pageSystemSetting;
@@ -115,11 +115,8 @@ public:
         pageSchedule = new ScheduleWidget();
         pageSchedule->setObjectName(QString::fromUtf8("pageSchedule"));
         stackedWidget->addWidget(pageSchedule);
-        pageFinance = new QWidget();
+        pageFinance = new FinancialWidget();
         pageFinance->setObjectName(QString::fromUtf8("pageFinance"));
-        pushButton_3 = new QPushButton(pageFinance);
-        pushButton_3->setObjectName(QString::fromUtf8("pushButton_3"));
-        pushButton_3->setGeometry(QRect(330, 300, 80, 23));
         stackedWidget->addWidget(pageFinance);
         pageHonor = new QWidget();
         pageHonor->setObjectName(QString::fromUtf8("pageHonor"));
@@ -140,7 +137,7 @@ public:
 
         retranslateUi(MainWindow);
 
-        stackedWidget->setCurrentIndex(1);
+        stackedWidget->setCurrentIndex(2);
 
 
         QMetaObject::connectSlotsByName(MainWindow);
@@ -154,7 +151,6 @@ public:
         btnFinance->setText(QCoreApplication::translate("MainWindow", "\350\264\242\345\212\241", nullptr));
         btnHonor->setText(QCoreApplication::translate("MainWindow", "\350\215\243\350\252\211\345\242\231", nullptr));
         btnSystemSetting->setText(QCoreApplication::translate("MainWindow", "\347\263\273\347\273\237\350\256\276\347\275\256", nullptr));
-        pushButton_3->setText(QCoreApplication::translate("MainWindow", "2", nullptr));
         pushButton_2->setText(QCoreApplication::translate("MainWindow", "3", nullptr));
         pushButton->setText(QCoreApplication::translate("MainWindow", "4", nullptr));
     } // retranslateUi

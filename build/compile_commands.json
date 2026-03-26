@@ -1,0 +1,20 @@
+[
+{
+  "directory": "D:/pro/qt6Pro/ManagerSystem/build",
+  "command": "D:\\software\\Qt6\\Tools\\mingw1310_64\\bin\\g++.exe -DQT_CORE_LIB -DQT_GUI_LIB -DQT_WIDGETS_LIB @CMakeFiles/ManagerSystem.dir/includes_CXX.rsp -g -std=gnu++17 -o CMakeFiles\\ManagerSystem.dir\\ManagerSystem_autogen\\mocs_compilation.cpp.obj -c D:\\pro\\qt6Pro\\ManagerSystem\\build\\ManagerSystem_autogen\\mocs_compilation.cpp",
+  "file": "D:/pro/qt6Pro/ManagerSystem/build/ManagerSystem_autogen/mocs_compilation.cpp",
+  "output": "CMakeFiles/ManagerSystem.dir/ManagerSystem_autogen/mocs_compilation.cpp.obj"
+},
+{
+  "directory": "D:/pro/qt6Pro/ManagerSystem/build",
+  "command": "D:\\software\\Qt6\\Tools\\mingw1310_64\\bin\\g++.exe -DQT_CORE_LIB -DQT_GUI_LIB -DQT_WIDGETS_LIB @CMakeFiles/ManagerSystem.dir/includes_CXX.rsp -g -std=gnu++17 -o CMakeFiles\\ManagerSystem.dir\\main.cpp.obj -c D:\\pro\\qt6Pro\\ManagerSystem\\main.cpp",
+  "file": "D:/pro/qt6Pro/ManagerSystem/main.cpp",
+  "output": "CMakeFiles/ManagerSystem.dir/main.cpp.obj"
+},
+{
+  "directory": "D:/pro/qt6Pro/ManagerSystem/build",
+  "command": "D:\\software\\Qt6\\Tools\\mingw1310_64\\bin\\g++.exe -DQT_CORE_LIB -DQT_GUI_LIB -DQT_WIDGETS_LIB @CMakeFiles/ManagerSystem.dir/includes_CXX.rsp -g -std=gnu++17 -o CMakeFiles\\ManagerSystem.dir\\MainWindow.cpp.obj -c D:\\pro\\qt6Pro\\ManagerSystem\\MainWindow.cpp",
+  "file": "D:/pro/qt6Pro/ManagerSystem/MainWindow.cpp",
+  "output": "CMakeFiles/ManagerSystem.dir/MainWindow.cpp.obj"
+}
+]

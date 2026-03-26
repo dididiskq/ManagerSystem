@@ -19,7 +19,13 @@ class FinancialWidget : public QWidget
 public:
     explicit FinancialWidget(QWidget *parent = nullptr);
     ~FinancialWidget();
-
+    void loadFinancialRecords();
+    void updatePieChart();
+    void updateChart();
+    void populateStudentComboBox();
+    void addRecord();
+    void editRecord();
+    void deleteRecord();
 private:
     Ui::FinancialWidget *ui;
     void setupUI();
