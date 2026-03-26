@@ -1,0 +1,8 @@
+# 忽略 .qtcreator 文件夹及其所有内容
+.qtc
+
+# 如果是完整的 .qtcreator 文件夹名（请确认文件夹的确切名称）
+.qtcreator
+
+# 忽略 build 文件夹及其所有内容
+build/

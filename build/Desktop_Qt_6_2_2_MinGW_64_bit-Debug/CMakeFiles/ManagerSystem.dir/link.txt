@@ -1,3 +1,0 @@
-D:\software\CMake\bin\cmake.exe -E rm -f CMakeFiles\ManagerSystem.dir/objects.a
-D:\software\Qt6\Tools\mingw1120_64\bin\ar.exe qc CMakeFiles\ManagerSystem.dir/objects.a @CMakeFiles\ManagerSystem.dir\objects1.rsp
-D:\software\Qt6\Tools\mingw1120_64\bin\g++.exe -DQT_QML_DEBUG -g -mwindows -Wl,--whole-archive CMakeFiles\ManagerSystem.dir/objects.a -Wl,--no-whole-archive -o ManagerSystem.exe -Wl,--out-implib,libManagerSystem.dll.a -Wl,--major-image-version,0,--minor-image-version,0 @CMakeFiles\ManagerSystem.dir\linkLibs.rsp

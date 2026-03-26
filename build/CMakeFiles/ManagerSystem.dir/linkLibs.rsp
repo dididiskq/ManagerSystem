@@ -1,1 +1,0 @@
- D:/software/qt/5.12.9/mingw73_64/lib/libQt5Widgetsd.a -lQt6::Sql -lQt6::Charts D:/software/qt/5.12.9/mingw73_64/lib/libQt5Guid.a D:/software/qt/5.12.9/mingw73_64/lib/libQt5Cored.a D:/software/qt/5.12.9/mingw73_64/lib/libqtmaind.a -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32 

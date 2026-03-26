@@ -1,8 +1,0 @@
-D:/pro/qt6Pro/ManagerSystem/build/CMakeFiles/ManagerSystem.dir
-D:/pro/qt6Pro/ManagerSystem/build/CMakeFiles/edit_cache.dir
-D:/pro/qt6Pro/ManagerSystem/build/CMakeFiles/rebuild_cache.dir
-D:/pro/qt6Pro/ManagerSystem/build/CMakeFiles/list_install_components.dir
-D:/pro/qt6Pro/ManagerSystem/build/CMakeFiles/install.dir
-D:/pro/qt6Pro/ManagerSystem/build/CMakeFiles/install/local.dir
-D:/pro/qt6Pro/ManagerSystem/build/CMakeFiles/install/strip.dir
-D:/pro/qt6Pro/ManagerSystem/build/CMakeFiles/ManagerSystem_autogen.dir
